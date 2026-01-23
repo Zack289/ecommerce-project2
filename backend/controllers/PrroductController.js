@@ -9,7 +9,7 @@ export const getProducts = async (req, res)=>{
             order by created_at desc
             `);
             console.log("Fetched Products", products)
-            res.status(200).json({success: true, data: products})
+            res.status(200).json({success: true, data: products.rows})
     } catch (error) {
         console.log("Error in getProducts function", error);
         res.status(500).json({success: false, message: "Internal Serber Error!"})
@@ -25,13 +25,15 @@ export const createProducts = async (req, res)=>{
     }
 
     try {
-         const newProducts = await client.query(`
-            insert into products(name,price,image)
-            values(${name}, ${price}, ${image})
-            returning *
-            `)
-            console.log("New products added", newProducts[0] );
-            res.status(201).json({success: true, data: newProducts[0] })
+         const newProducts =await client.query(
+                 `INSERT INTO products(name, price, image) 
+                  VALUES($1, $2, $3) 
+                  RETURNING *`,
+                [name, price, image]
+            );
+
+            console.log("New products added", newProducts.rows[0] );
+            res.status(201).json({success: true, data: newProducts.rows[0] })
     } catch (error) {
         console.log("Error in createOProduct function", error)
          res.status(500).json({success: false, message: "Internal Serber Error!"})
@@ -46,7 +48,7 @@ export const getProduct = async (req, res)=>{
             select * from products
             where id = ${id}
             `);
-            res.status(200).json({success: true, data: product[0]})
+            res.status(200).json({success: true, data: product.rows[0]})
     } catch (error) {
         console.log("Error in getProduct function", error)
         res.status(500).json({success: false, message: "Internal Serber Error!"})
@@ -57,19 +59,25 @@ export const updateProduct = async (req, res)=>{
     const { id } = req.params;
     const {name, price, image} = req.body;
 
-    try {
-        const updatedPoducts = await client.query(`
-            update products
-            set name=${name}, price=${price}, image=${image}
-            where id=${id}
-            returning *
-            `)
+     // Validation
+  if (!name || !price || !image) {
+    return res.status(400).json({ success: false, message: "All fields are required!" });
+  }
 
-            if(updatedPoducts.length === 0){
+    try {
+                const updatedProducts = await client.query(
+                    `UPDATE products
+                    SET name=$1, price=$2, image=$3
+                    WHERE id=$4
+                    RETURNING *`,
+                    [name, parseFloat(price), image, id]
+                );
+
+            if(updatedProducts.length === 0){
                 res.status(404).json({success:false, message: "Product not found!"})
             }
 
-            res.status(200).json({success: true, data: updatedPoducts[0]})
+            res.status(200).json({success: true, data: updatedProducts.rows[0]})
     } catch (error) {
         console.log("Error in updatePoducts function", error)
         res.status(500).json({success: false, message: "Internal Serber Error!"})
@@ -91,7 +99,7 @@ export const deleteProduct = async (req, res)=>{
                 res.status(404).json({success:false, message: "Product not found!"})
             }
 
-          res.status(200).json({success: true, data: deletedProduct[0]})  
+          res.status(200).json({success: true, data: deletedProduct.rows[0]})  
     } catch (error) {
         console.log("Error in deleteProduct function", error)
         res.status(500).json({success: false, message: "Internal Serber Error!"})
