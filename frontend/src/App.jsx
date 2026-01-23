@@ -2,10 +2,12 @@ import { Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import Navbar from "./components/Navbar";
+import { useThemeStore } from "./store/useThemeStore";
 
 function App() {
-  return (
-    <div className="min-h-screen bg-base-200 transition-colors duration-300">
+  const { theme } = useThemeStore()
+  return ( 
+    <div className="min-h-screen bg-base-200 transition-colors duration-300" data-theme={theme}>
       <Navbar />
 
       <Routes>
