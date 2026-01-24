@@ -4,9 +4,9 @@
   "description": "",
   "main": "backend/server.js",
   "scripts": {
-  "start": "node backend/server.js",
-  "build": "npm run client-install && npm run client-build",
+  "start": "nodemon backend/server.js",
   "client-install": "npm install --prefix frontend",
+  "build": "npm run client-install && npm run client-build",
   "client-build": "npm run build --prefix frontend"
 }
 ,
