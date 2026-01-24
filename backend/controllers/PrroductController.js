@@ -12,7 +12,7 @@ export const getProducts = async (req, res)=>{
             res.status(200).json({success: true, data: products.rows})
     } catch (error) {
         console.log("Error in getProducts function", error);
-        res.status(500).json({success: false, message: "Internal Serber Error!"})
+        res.status(500).json({success: false, message: "Internal Server Error!"})
     }
 }
 
@@ -36,7 +36,7 @@ export const createProducts = async (req, res)=>{
             res.status(201).json({success: true, data: newProducts.rows[0] })
     } catch (error) {
         console.log("Error in createOProduct function", error)
-         res.status(500).json({success: false, message: "Internal Serber Error!"})
+         res.status(500).json({success: false, message: "Internal Server Error!"})
     }
 }
 
@@ -51,7 +51,7 @@ export const getProduct = async (req, res)=>{
             res.status(200).json({success: true, data: product.rows[0]})
     } catch (error) {
         console.log("Error in getProduct function", error)
-        res.status(500).json({success: false, message: "Internal Serber Error!"})
+        res.status(500).json({success: false, message: "Internal Server Error!"})
     }
 }
 
@@ -80,7 +80,7 @@ export const updateProduct = async (req, res)=>{
             res.status(200).json({success: true, data: updatedProducts.rows[0]})
     } catch (error) {
         console.log("Error in updatePoducts function", error)
-        res.status(500).json({success: false, message: "Internal Serber Error!"})
+        res.status(500).json({success: false, message: "Internal Server Error!"})
     }
 
 }
@@ -102,6 +102,6 @@ export const deleteProduct = async (req, res)=>{
           res.status(200).json({success: true, data: deletedProduct.rows[0]})  
     } catch (error) {
         console.log("Error in deleteProduct function", error)
-        res.status(500).json({success: false, message: "Internal Serber Error!"})
+        res.status(500).json({success: false, message: "Internal Server Error!"})
     }
 }
