@@ -12,6 +12,10 @@ function ProductCard({ product }) {
           src={product.image}
           alt={product.name}
           className="absolute top-0 left-0 w-full object-cover"
+           crossOrigin="anonymous"
+          onError={(e) => {
+            e.target.src = "https://via.placeholder.com/400x300?text=No+Image";
+          }}
         />
       </figure>
 
