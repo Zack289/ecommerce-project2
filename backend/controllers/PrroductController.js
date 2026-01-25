@@ -1,10 +1,10 @@
 import { json } from "express";
-import client from "../db.js"
+import pool from "../db.js"
 
 
 export const getProducts = async (req, res)=>{
     try {
-        const products = await client.query(`
+        const products = await pool.query(`
             select * from products 
             order by created_at desc
             `);
@@ -25,7 +25,7 @@ export const createProducts = async (req, res)=>{
     }
 
     try {
-         const newProducts =await client.query(
+         const newProducts =await pool.query(
                  `INSERT INTO products(name, price, image) 
                   VALUES($1, $2, $3) 
                   RETURNING *`,
@@ -44,7 +44,7 @@ export const getProduct = async (req, res)=>{
     const { id } = req.params;
 
     try {
-        const product = await client.query(`
+        const product = await pool.query(`
             select * from products
             where id = ${id}
             `);
@@ -65,7 +65,7 @@ export const updateProduct = async (req, res)=>{
   }
 
     try {
-                const updatedProducts = await client.query(
+                const updatedProducts = await pool.query(
                     `UPDATE products
                     SET name=$1, price=$2, image=$3
                     WHERE id=$4
@@ -89,7 +89,7 @@ export const deleteProduct = async (req, res)=>{
     const { id } = req.params;
 
     try {
-      const deletedProduct = await client.query(`
+      const deletedProduct = await pool.query(`
             delete from products
             where id=${id}
             returning *

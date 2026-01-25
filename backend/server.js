@@ -1,6 +1,6 @@
 import express from 'express';
 import "dotenv/config";
-import client from "./db.js";
+import pool from "./db.js";
 import helmet from 'helmet';
 import morgan from 'morgan';
 import cors from 'cors';
@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 3000;
 const __dirname = path.resolve();
 
 // //connect to database
-// client.connect()
+// pool.connect()
 //   .then(() => console.log("Database connected successfully"))
 //   .catch(err => console.error("Database connection error", err));
 
@@ -75,7 +75,7 @@ if (process.env.NODE_ENV === "production") {
 
 async function initDB() {
   try {
-    await client.query(`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS products (
         id SERIAL PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
@@ -92,11 +92,11 @@ async function initDB() {
 
 
 // app.get("/health", async (req, res) => {
-//   const result = await client.query("SELECT NOW()");
+//   const result = await pool.query("SELECT NOW()");
 //   res.json(result.rows[0]);
 // });
 
-client.connect()
+pool.connect()
   .then(async () => {
     console.log("Database connected successfully");
     await initDB();

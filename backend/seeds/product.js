@@ -1,4 +1,4 @@
-import client from "../db.js";
+import pool from "../db.js";
 
 
 const SAMPLE_PRODUCTS = [
@@ -55,11 +55,11 @@ const SAMPLE_PRODUCTS = [
 async function seedDatabase() {
   try {
     // first, clear existing data
-    await client.query(`TRUNCATE TABLE products RESTART IDENTITY`);
+    await pool.query(`TRUNCATE TABLE products RESTART IDENTITY`);
 
     // insert all products
     for (const product of SAMPLE_PRODUCTS) {
-      await client.query(
+      await pool.query(
         `INSERT INTO products (name, price, image)
          VALUES ($1, $2, $3)`,
         [product.name, product.price, product.image]

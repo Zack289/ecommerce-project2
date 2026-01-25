@@ -1,8 +1,9 @@
 import pkg from "pg";
-const { Client } = pkg;
+const { Pool } = pkg;
 
-const client = new Client({
+const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }, // required for Neon
 });
 
-export default client;
+export default pool;
